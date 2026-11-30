@@ -78,10 +78,14 @@
                         data: {accion: "leer"},
                         dataType: "json",
                         success: function (resultado) {
+
                             var listaTareas = $("#tareas");
                             listaTareas.empty();
+
                             $.each(resultado.datos, function(index, tarea){
+
                                 console.log(tarea);
+
                                 var lista = $("<li></li>").text(tarea.tarea);
 
                                 if(tarea.completado == 1){
@@ -120,7 +124,10 @@
                         url: "api.php",
                         data: {accion: "borrar", id: idLista},
                         dataType: "text",
-                        success: function (resultado) {                            
+                        success: function (resultado) {
+                            var listaTareas = $("#tareas");
+                            listaTareas.empty();
+
                             console.log(resultado);
                             cargarTareas();
                         }
